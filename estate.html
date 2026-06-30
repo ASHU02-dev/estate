@@ -1,0 +1,411 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivalik Estates — Hillside Homes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#e9e4da;
+    --pine:#1f2b22;
+    --pine-deep:#141d18;
+    --clay:#b5672f;
+    --gold:#c9a35a;
+    --paper:#f6f3ec;
+    --line:rgba(233,228,218,0.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--pine-deep);
+    color:var(--stone);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+ 
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 48px;
+    background:linear-gradient(to bottom, rgba(20,29,24,0.85), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .logo{font-family:'Fraunces',serif;font-size:21px;letter-spacing:0.5px;font-weight:600;}
+  .logo span{color:var(--clay);}
+  .nav-links{display:flex;gap:36px;font-size:14px;letter-spacing:0.3px;}
+  .nav-links a{opacity:0.85;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    border:1px solid var(--gold);padding:9px 20px;border-radius:2px;
+    font-size:13px;letter-spacing:0.5px;transition:all .25s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--pine-deep);}
+ 
+  /* HERO */
+  .hero{
+    position:relative;height:100vh;min-height:680px;
+    display:flex;align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-out forwards;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1);} }
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(20,29,24,0.55) 0%, rgba(20,29,24,0.25) 35%, rgba(20,29,24,0.9) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;padding:0 48px 76px;width:100%;
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+    opacity:0;animation:rise .8s ease forwards .3s;
+  }
+  .hero h1{
+    font-size:clamp(40px,6.2vw,84px);font-weight:500;line-height:1.02;
+    margin:14px 0 22px;max-width:880px;
+    opacity:0;animation:rise .9s ease forwards .5s;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:300;}
+  .hero p{
+    font-size:17px;max-width:480px;line-height:1.6;opacity:0;color:rgba(233,228,218,0.85);
+    animation:rise .9s ease forwards .7s;
+  }
+  @keyframes rise{ from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+  .hero-actions{
+    display:flex;gap:18px;margin-top:34px;
+    opacity:0;animation:rise .9s ease forwards .9s;
+  }
+  .btn-primary{
+    background:var(--clay);color:var(--paper);padding:15px 30px;
+    font-size:14px;letter-spacing:0.4px;border-radius:2px;
+    transition:transform .25s, background .25s;
+  }
+  .btn-primary:hover{background:#c47438;transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(233,228,218,0.4);padding:15px 30px;
+    font-size:14px;letter-spacing:0.4px;border-radius:2px;transition:all .25s;
+  }
+  .btn-ghost:hover{border-color:var(--stone);background:rgba(255,255,255,0.06);}
+ 
+  .scroll-cue{
+    position:absolute;bottom:28px;right:48px;z-index:2;
+    font-size:12px;letter-spacing:2px;writing-mode:vertical-rl;
+    color:rgba(233,228,218,0.6);display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{
+    content:'';width:1px;height:46px;background:rgba(233,228,218,0.4);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{ 0%,100%{transform:scaleY(0.4);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} }
+ 
+  /* STATS STRIP */
+  .stats{
+    background:var(--pine);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:34px 0;
+  }
+  .stats .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .stat b{font-family:'Fraunces',serif;font-size:30px;font-weight:500;display:block;color:var(--gold);}
+  .stat span{font-size:12.5px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;}
+ 
+  /* SECTION HEAD */
+  .section{padding:120px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap;}
+  .section-head .tag{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(28px,3.4vw,46px);font-weight:500;max-width:640px;line-height:1.15;}
+  .section-head p{max-width:340px;font-size:14.5px;line-height:1.7;opacity:0.75;}
+ 
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+ 
+  /* LISTINGS */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .card{
+    background:var(--pine);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,0.4);}
+  .card-img{height:230px;overflow:hidden;position:relative;}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .card:hover .card-img img{transform:scale(1.08);}
+  .card-tag{
+    position:absolute;top:14px;left:14px;background:rgba(20,29,24,0.85);
+    padding:6px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(201,163,90,0.4);border-radius:2px;
+  }
+  .card-body{padding:24px;}
+  .card-price{font-family:'Fraunces',serif;font-size:22px;color:var(--gold);margin-bottom:6px;}
+  .card-title{font-size:16px;margin-bottom:8px;font-weight:500;}
+  .card-loc{font-size:13px;opacity:0.65;margin-bottom:16px;}
+  .card-meta{display:flex;gap:18px;font-size:12.5px;opacity:0.75;border-top:1px solid var(--line);padding-top:14px;}
+ 
+  /* PROCESS */
+  .process{background:var(--pine);}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .step{background:var(--pine-deep);padding:38px 28px;}
+  .step .num{font-family:'Fraunces',serif;font-size:15px;color:var(--clay);margin-bottom:18px;}
+  .step h3{font-size:18px;margin-bottom:10px;font-weight:500;}
+  .step p{font-size:13.5px;line-height:1.6;opacity:0.7;}
+ 
+  /* SHOWCASE / SPLIT */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;}
+  .split-img{position:relative;overflow:hidden;min-height:480px;}
+  .split-img img{width:100%;height:100%;object-fit:cover;}
+  .split-text{padding:60px;display:flex;flex-direction:column;justify-content:center;background:var(--pine);}
+  .split-text .tag{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--clay);margin-bottom:18px;}
+  .split-text h2{font-size:clamp(26px,3vw,40px);font-weight:500;line-height:1.2;margin-bottom:20px;}
+  .split-text p{font-size:15px;line-height:1.8;opacity:0.78;margin-bottom:28px;max-width:420px;}
+  .feat-list{display:flex;flex-direction:column;gap:14px;}
+  .feat-list li{list-style:none;display:flex;align-items:center;gap:12px;font-size:14px;opacity:0.85;}
+  .feat-list li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+ 
+  /* TESTIMONIAL */
+  .testi{
+    padding:140px 0;text-align:center;position:relative;
+    background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop') center/cover fixed;
+  }
+  .testi::before{content:'';position:absolute;inset:0;background:rgba(20,29,24,0.82);}
+  .testi-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 24px;}
+  .testi blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,3vw,34px);line-height:1.45;font-weight:300;margin-bottom:28px;}
+  .testi cite{font-size:13px;letter-spacing:1px;opacity:0.75;font-style:normal;}
+ 
+  /* CTA */
+  .cta-band{
+    padding:100px 0;text-align:center;
+    background:linear-gradient(135deg, var(--pine), var(--pine-deep));
+  }
+  .cta-band h2{font-size:clamp(30px,4vw,52px);font-weight:500;margin-bottom:24px;max-width:680px;margin-inline:auto;line-height:1.2;}
+  .cta-band p{opacity:0.7;max-width:480px;margin:0 auto 36px;font-size:15px;}
+ 
+  footer{padding:60px 0 36px;border-top:1px solid var(--line);}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:50px;}
+  .foot-col h4{font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;opacity:0.6;}
+  .foot-col a{display:block;font-size:14px;margin-bottom:10px;opacity:0.8;transition:opacity .2s;}
+  .foot-col a:hover{opacity:1;}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:12.5px;opacity:0.5;flex-wrap:wrap;gap:10px;}
+ 
+  /* DEMO BADGE */
+  .demo-badge{
+    position:fixed;bottom:22px;left:22px;z-index:100;
+    background:var(--gold);color:var(--pine-deep);padding:10px 18px;
+    border-radius:30px;font-size:12px;letter-spacing:0.5px;font-weight:600;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  }
+ 
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .split{grid-template-columns:1fr;}
+    .split-img{min-height:320px;}
+    .split-text{padding:44px 28px;}
+    nav{padding:18px 22px;}
+    .nav-links{display:none;}
+    .hero-content{padding:0 22px 56px;}
+    .wrap{padding:0 22px;}
+    .stats .wrap{justify-content:flex-start;gap:36px;}
+  }
+</style>
+</head>
+<body>
+ 
+<div class="demo-badge">✦ DEMO TEMPLATE — Real Estate</div>
+ 
+<nav>
+  <div class="logo">Shivalik <span>Estates</span></div>
+  <div class="nav-links">
+    <a href="#listings">Listings</a>
+    <a href="#process">Process</a>
+    <a href="#showcase">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Book a Visit</a>
+</nav>
+ 
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Hillside Living, Himachal</span>
+    <h1>Homes that wake up<br><em>above the clouds</em></h1>
+    <p>Curated villas and apartments across Shimla's quietest hillsides — built for families who want mountain air without giving up the city.</p>
+    <div class="hero-actions">
+      <a href="#listings" class="btn-primary">Explore Listings</a>
+      <a href="#contact" class="btn-ghost">Talk to an Advisor</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+ 
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b>180+</b><span>Properties Sold</span></div>
+    <div class="stat"><b>12 Yrs</b><span>On the Hillside</span></div>
+    <div class="stat"><b>₹0</b><span>Brokerage for Buyers</span></div>
+    <div class="stat"><b>4.9★</b><span>Client Rating</span></div>
+  </div>
+</section>
+ 
+<section class="section" id="listings">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag">Current Listings</span>
+        <h2>A few addresses worth leaving the plains for</h2>
+      </div>
+      <p>Hand-picked homes across Summer Hill, Mashobra and Kasumpti — each visited and verified by our team.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=900&auto=format&fit=crop" alt="Villa">
+        </div>
+        <div class="card-body">
+          <div class="card-price">₹2.4 Cr</div>
+          <div class="card-title">Pine Ridge Villa</div>
+          <div class="card-loc">Mashobra, Shimla</div>
+          <div class="card-meta"><span>4 Beds</span><span>3 Baths</span><span>3,200 sqft</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">Featured</span>
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=900&auto=format&fit=crop" alt="House">
+        </div>
+        <div class="card-body">
+          <div class="card-price">₹1.1 Cr</div>
+          <div class="card-title">Deodar Court Apartment</div>
+          <div class="card-loc">Summer Hill, Shimla</div>
+          <div class="card-meta"><span>3 Beds</span><span>2 Baths</span><span>1,650 sqft</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">Hot Deal</span>
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=900&auto=format&fit=crop" alt="Cottage">
+        </div>
+        <div class="card-body">
+          <div class="card-price">₹78 L</div>
+          <div class="card-title">Misty Pines Cottage</div>
+          <div class="card-loc">Kasumpti, Shimla</div>
+          <div class="card-meta"><span>2 Beds</span><span>2 Baths</span><span>1,100 sqft</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section class="process" id="process">
+  <div class="wrap" style="padding:120px 0 0;">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag">How It Works</span>
+        <h2>From shortlist to keys-in-hand, in four steps</h2>
+      </div>
+    </div>
+  </div>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Tell us the brief</h3>
+      <p>Budget, location and must-haves — share it once, we filter the rest.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Curated shortlist</h3>
+      <p>A handful of verified properties matched to your brief, no noise.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Guided site visits</h3>
+      <p>We walk every property with you — photos never tell the full story.</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
+      <h3>Paperwork, handled</h3>
+      <p>Legal checks, registry and handover managed end-to-end.</p>
+    </div>
+  </div>
+</section>
+ 
+<section class="section" id="showcase">
+  <div class="split reveal">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" alt="Interior">
+    </div>
+    <div class="split-text">
+      <span class="tag">Why Shivalik</span>
+      <h2>We sell homes the way locals actually buy them</h2>
+      <p>No glossy overpromises — just verified titles, real photos, and advisors who've lived in these hills for years.</p>
+      <ul class="feat-list">
+        <li>Title &amp; legal verification on every listing</li>
+        <li>Zero brokerage for buyers</li>
+        <li>Drone &amp; walkthrough video for each property</li>
+        <li>Local financing &amp; loan assistance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+ 
+<section class="testi">
+  <div class="testi-inner reveal">
+    <blockquote>"We saw nine properties on paper and three in person. Shivalik's advisor knew which ones weren't worth our weekend — that alone was worth it."</blockquote>
+    <cite>— Rohan &amp; Priya Mehta, bought in Mashobra, 2025</cite>
+  </div>
+</section>
+ 
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Thinking of buying or selling in the hills?</h2>
+    <p class="reveal">Send your requirement on WhatsApp and an advisor will reply within the hour.</p>
+    <a href="#" class="btn-primary reveal">Message on WhatsApp</a>
+  </div>
+</section>
+ 
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Shivalik Estates</h4>
+        <a href="#">Middle Bazaar, Shimla, HP</a>
+        <a href="#">+91 98xxx xxxxx</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#listings">Listings</a>
+        <a href="#process">Our Process</a>
+        <a href="#showcase">Why Us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Shivalik Estates — Demo Template by AstroTrinetra Web Studio</span>
+      <span>Crafted for showcase purposes</span>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+  },{threshold:0.15});
+  els.forEach(el=>obs.observe(el));
+</script>
+ 
+</body>
+</html>
